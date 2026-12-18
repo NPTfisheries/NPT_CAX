@@ -1,0 +1,96 @@
+HLI,TimeSeriesID,submitagency,commonname,run,recoverydomain,esudps,majorpopgroup,popid,commonpopname,methodnumber,metacomments
+JuvOut,22571,NPT,Chinook Salmon,spring/summer,Interior Columbia,,Dry Clearwater,5,SCUMA,2,
+JuvOut,22572,NPT,Chinook Salmon,spring/summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,9,IRMAI,1,
+JuvOut,22573,NPT,Chinook Salmon,summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,25,SFEFS,1,
+JuvOut,22574,NPT,Chinook Salmon,summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,27,SFSEC,1,
+JuvOut,22575,NPT,Chinook Salmon,summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,27,SFSEC,2,
+JuvOut,22576,NPT,Chinook Salmon,summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,27,SFSEC,3,
+JuvOut,22577,NPT,Chinook Salmon,spring/summer,Interior Columbia,,Wet Clearwater,39,CRLOL,1,
+JuvOut,22578,NPT,Steelhead,summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,82,CRSFC-s,2,
+JuvOut,22579,NPT,Steelhead,summer,Interior Columbia,Steelhead (Snake River Basin DPS),Imnaha,89,IRMAI-s,1,
+JuvOut,22580,NPT,Steelhead,summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,102,SFSEC-s,1,
+JuvOut,22730,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,79,CRLOL-s,1,
+JuvOut,22733,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,82,CRSFC-s,1,
+NOSA,22500,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,77,CRLMA-s,2,STADEM and DABOM
+NOSA,22501,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,78,CRLOC-s,2,STADEM and DABOM
+NOSA,22502,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,79,CRLOL-s,2,STADEM and DABOM
+NOSA,22503,NPT,Chinook Salmon,Fall,Interior Columbia,"Salmon, Chinook (Snake River fall-run ESU)",Snake River,1,SNMAI,1,Snake River Fall Chinook Run Reconstruction
+NOSA,22504,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,81,CRSEL-s,2,STADEM and DABOM
+NOSA,22505,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,82,CRSFC-s,2,STADEM and DABOM
+NOSA,22506,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Grande Ronde,83,GRLMT-s,2,STADEM and DABOM
+NOSA,22507,NPT,Chinook Salmon,Fall,Interior Columbia,"Salmon, Chinook (Snake River fall-run ESU)",Snake River,1,SNMAI,1,Snake River Fall Chinook Run Reconstruction
+NOSA,22508,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Grande Ronde,84,GRUMA-s,2,STADEM and DABOM
+NOSA,22509,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Grande Ronde,85,GRJOS-s,2,STADEM and DABOM
+NOSA,22510,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Grande Ronde,86,GRWAL-s,2,STADEM and DABOM
+NOSA,22513,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Imnaha,89,IRMAI-s,2,STADEM and DABOM
+NOSA,22514,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Lower Snake,90,SNASO-s,2,STADEM and DABOM
+NOSA,22516,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,92,MFBIG-s,2,STADEM and DABOM
+NOSA,22518,NPT,Chinook Salmon,summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,25,SFEFS,1,Redd Expansion
+NOSA,22518,NPT,Chinook Salmon,summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,25,SFEFS,1,MR Weir + Redd Expansion
+NOSA,22519,NPT,Chinook Salmon,summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,27,SFSEC,1,Redd Expansion
+NOSA,22519,NPT,Chinook Salmon,summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,27,SFSEC,1,DIDSON + Redd Expansion
+NOSA,22520,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,95,SRLEM-s,2,STADEM and DABOM
+NOSA,22521,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,96,SRLSR-s,2,STADEM and DABOM
+NOSA,22522,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,97,MFUMA-s,2,STADEM and DABOM
+NOSA,22523,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,98,SRNFS-s,2,STADEM and DABOM
+NOSA,22524,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,99,SRPAH-s,2,STADEM and DABOM
+NOSA,22525,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,100,SRPAN-s,2,STADEM and DABOM
+NOSA,22526,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,101,SRUMA-s,2,STADEM and DABOM
+NOSA,22528,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,102,SFSEC-s,2,STADEM and DABOM
+NOSA,22529,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,103,SFMAI-s,2,STADEM and DABOM
+NOSA,22531,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Dry Clearwater,520,CRLAP,2,STADEM and DABOM
+NOSA,22532,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Dry Clearwater,521,SCLAW,2,STADEM and DABOM
+NOSA,22533,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Dry Clearwater,522,CRPOT,2,STADEM and DABOM
+NOSA,22534,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Dry Clearwater,523,SCUMA,2,STADEM and DABOM
+NOSA,22535,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,6,IRBSH,2,STADEM and DABOM
+NOSA,22536,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,7,GRCAT,2,STADEM and DABOM
+NOSA,22537,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,8,GRUMA,2,STADEM and DABOM
+NOSA,22538,NPT,Chinook Salmon,Spring/summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,9,IRMAI,2,STADEM and DABOM
+NOSA,22539,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,10,GRLOO,2,STADEM and DABOM
+NOSA,22540,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,12,GRMIN,2,STADEM and DABOM
+NOSA,22541,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,11,GRLOS,2,STADEM and DABOM
+NOSA,22542,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,13,GRWEN,2,STADEM and DABOM
+NOSA,22543,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Lower Snake,14,SNASO,2,STADEM and DABOM
+NOSA,22545,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Middle Fork Salmon,16,MFBEA,2,STADEM and DABOM
+NOSA,22546,NPT,Chinook Salmon,Spring/summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Middle Fork Salmon,17,MFBIG,2,STADEM and DABOM
+NOSA,22550,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Middle Fork Salmon,21,MFMAR,2,STADEM and DABOM
+NOSA,22554,NPT,Chinook Salmon,Summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,25,SFEFS,2,STADEM and DABOM
+NOSA,22555,NPT,Chinook Salmon,Spring/summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,26,SRLSR,2,STADEM and DABOM
+NOSA,22556,NPT,Chinook Salmon,Summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,27,SFSEC,2,STADEM and DABOM
+NOSA,22557,NPT,Chinook Salmon,Summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,28,SFMAI,2,STADEM and DABOM
+NOSA,22559,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,30,SRLEM,2,STADEM and DABOM
+NOSA,22560,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,31,SRNFS,2,STADEM and DABOM
+NOSA,22561,NPT,Chinook Salmon,Summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,32,SRPAH,2,STADEM and DABOM
+NOSA,22562,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,33,SRPAN,2,STADEM and DABOM
+NOSA,22567,NPT,Chinook Salmon,Spring/summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,36,SRVAL,2,STADEM and DABOM
+NOSA,22568,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,37,SRYFS,2,STADEM and DABOM
+NOSA,22569,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Wet Clearwater,524,CRLOC,2,STADEM and DABOM
+NOSA,22570,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Wet Clearwater,525,CRLOL,2,STADEM and DABOM
+NOSA,24971,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,101,SRUMA-s,3,"STADEM, DABOM, and QRF"
+NOSA,24972,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,100,SRPAN-s,3,"STADEM, DABOM, and QRF"
+NOSA,24973,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,98,SRNFS-s,3,"STADEM, DABOM, and QRF"
+NOSA,24974,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,96,SRLSR-s,3,"STADEM, DABOM, and QRF"
+NOSA,24975,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,94,SREFS-s,3,"STADEM, DABOM, and QRF"
+NOSA,24976,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,94,SREFS-s,2,STADEM and DABOM
+NOSA,24977,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Lower Snake,90,SNASO-s,3,"STADEM, DABOM, and QRF"
+NOSA,24978,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,103,SFMAI-s,3,"STADEM, DABOM, and QRF"
+NOSA,24979,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,97,MFUMA-s,3,"STADEM, DABOM, and QRF"
+NOSA,24980,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Salmon,92,MFBIG-s,3,"STADEM, DABOM, and QRF"
+NOSA,24981,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Grande Ronde,86,GRWAL-s,3,"STADEM, DABOM, and QRF"
+NOSA,24982,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Grande Ronde,84,GRUMA-s,3,"STADEM, DABOM, and QRF"
+NOSA,24983,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Grande Ronde,83,GRLMT-s,3,"STADEM, DABOM, and QRF"
+NOSA,24984,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,79,CRLOL-s,3,"STADEM, DABOM, and QRF"
+NOSA,24985,NPT,Steelhead,Summer,Interior Columbia,Steelhead (Snake River Basin DPS),Clearwater,77,CRLMA-s,3,"STADEM, DABOM, and QRF"
+NOSA,24986,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,35,SRUMA,3,"STADEM, DABOM, and QRF"
+NOSA,24987,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,35,SRUMA,2,STADEM and DABOM
+NOSA,24988,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,31,SRNFS,3,"STADEM, DABOM, and QRF"
+NOSA,24989,NPT,Chinook Salmon,Spring/summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,29,SREFS,3,"STADEM, DABOM, and QRF"
+NOSA,24990,NPT,Chinook Salmon,Spring/summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Upper Salmon,29,SREFS,2,STADEM and DABOM
+NOSA,24991,NPT,Chinook Salmon,Summer,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",South Fork Salmon,28,SFMAI,3,"STADEM, DABOM, and QRF"
+NOSA,24992,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Dry Clearwater,521,SCLAW,3,"STADEM, DABOM, and QRF"
+NOSA,24993,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Middle Fork Salmon,21,MFMAR,3,"STADEM, DABOM, and QRF"
+NOSA,24994,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,8,GRUMA,3,"STADEM, DABOM, and QRF"
+NOSA,24995,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,10,GRLOO,3,"STADEM, DABOM, and QRF"
+NOSA,24996,NPT,Chinook Salmon,Spring,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Grande Ronde/Imnaha,7,GRCAT,3,"STADEM, DABOM, and QRF"
+NOSA,24997,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Dry Clearwater,522,CRPOT,3,"STADEM, DABOM, and QRF"
+NOSA,24998,NPT,Chinook Salmon,Unknown,Interior Columbia,"Salmon, Chinook (Snake River spring/summer-run ESU)",Wet Clearwater,525,CRLOL,3,"STADEM, DABOM, and QRF"
