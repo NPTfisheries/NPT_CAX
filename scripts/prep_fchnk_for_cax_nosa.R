@@ -247,7 +247,7 @@ write_xlsx(fchnk_to_cax, path = paste0("output/Fall_Chinook_4_CAX_NOSA_", Sys.Da
 library(RODBC)
 
 # re-connect to access db
-channel = odbcConnectAccess2007("data/20260317 NPT StreamNet API interface DES version 2024.1.accdb")
+channel = odbcConnectAccess2007("data/access/20260317 NPT StreamNet API interface DES version 2024.1.accdb")
 
 # remove the existing NOSA table
 sqlDrop(channel, "NOSA", errors = FALSE)

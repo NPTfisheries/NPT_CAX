@@ -4,3 +4,11 @@
 .Ruserdata
 keys/
 .positai
+
+# Local database locks, temporary files, credentials and routine caches
+*.laccdb
+*.ldb
+~$*
+.Renviron
+.env
+data/cache/CAX/

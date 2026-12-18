@@ -1,3 +1,7 @@
+# ARCHIVED: retained for historical reference only.
+# Do not run against a working Access database.
+stop("Deprecated script: retained for historical reference only.")
+
 # -----------------------
 # Author(s): Mike Ackerman
 # Purpose: 

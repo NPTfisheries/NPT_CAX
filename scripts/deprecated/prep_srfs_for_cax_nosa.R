@@ -1,3 +1,7 @@
+# ARCHIVED: retained for historical reference only.
+# Do not run against a working Access database.
+stop("Deprecated script: retained for historical reference only.")
+
 # ------------------------
 # Author(s): Mike Ackerman
 # Purpose: Prepare latest SnakeRiverFishStatus natural-origin spawner abundance (NOSA) estimates for upload to Coordinated Assessments (CAX) 
@@ -23,7 +27,7 @@ library(writexl)
 
 #-------------------------------------
 # read in time-stamped SnakeRiverFishStatus results
-srfs_results_files = list.files("data/SRFS",
+srfs_results_files = list.files("data/SRFS/archive/2026-03-19",
                                 pattern = "(Chinook|Steelhead).*\\.xlsx$",
                                 full.names = TRUE) %>%
   discard(~ grepl("~\\$", basename(.x)))
@@ -38,7 +42,7 @@ age_p_df    = map_dfr(srfs_results_files, ~ read_excel(.x, sheet = "Pop_Age_Prop
 source("R/connectNPTCAdbase.R")
 # NOTE: this is the past DB uploaded because we need previous TimeSeriesIDs provided to CAX when flagging records to delete or update and to make
 # sure new time series can be paired with past time series.
-con = connectNPTCAdbase("data/20250520 NPT StreamNet API interface DES version 2024.1.accdb")
+con = connectNPTCAdbase("data/access/20250520 NPT StreamNet API interface DES version 2024.1.accdb")
 accdb_nosa_tbl = DBI::dbReadTable(con, "NOSA")
 DBI::dbDisconnect(con)
 
@@ -456,7 +460,7 @@ srfs_to_cax = apply_cax_des_col_order(srfs_prep_4_cax2, nosa_des_spec) %>%
 qc_report = qc_against_des_spec(srfs_to_cax, nosa_des_spec)
 
 # write to excel
-write_xlsx(srfs_to_cax, path = paste0("output/SnakeRiverFishStatus_Results_4_CAX_NOSA_", Sys.Date(), ".xlsx"))
+write_xlsx(srfs_to_cax, path = paste0("output/SRFS_NOSA/2026-03-19/SnakeRiverFishStatus_Results_4_CAX_NOSA_", Sys.Date(), ".xlsx"))
 
 #---------------------------------
 # final QC before submittal to CAX
@@ -515,7 +519,7 @@ age_p_qc = srfs_to_cax %>%
 library(RODBC)
 
 # re-connect to access db
-channel = odbcConnectAccess2007("data/20260317 NPT StreamNet API interface DES version 2024.1.accdb")
+channel = odbcConnectAccess2007("data/access/20260317 NPT StreamNet API interface DES version 2024.1.accdb")
 
 # remove the existing NOSA table
 sqlDrop(channel, "NOSA", errors = FALSE)
