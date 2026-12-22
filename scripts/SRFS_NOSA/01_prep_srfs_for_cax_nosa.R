@@ -5,7 +5,7 @@
 #   spawner abundance (NOSA) tables.
 # 
 # Created Date: December 18, 2026
-#   Last Modified: 
+#   Last Modified: December 22, 2026
 #
 # Notes: 
 
@@ -80,44 +80,21 @@ sr_pop_df = pop_df %>%
 
 # prep age_p_df to join to abundance results and formatted for CAX
 age_p_for_cax = age_p_df %>%
-  select(species, spawn_yr, popid, param, median, lower95ci, upper95ci) %>%
-  mutate(
-    param = str_remove(param, "^p_"),
-    param = str_replace(param, "age_", "Age")
-  ) %>%
-  pivot_longer(
-    cols = c(median, lower95ci, upper95ci),
-    names_to  = "stat",
-    values_to = "value"
-  ) %>%
-  mutate(
-    stat = recode(stat,
-                  median    = "Prop",
-                  lower95ci = "PropLowerLimit",
-                  upper95ci = "PropUpperLimit")
-  ) %>%
-  pivot_wider(
-    names_from  = c(param, stat),
-    values_from = value,
-    names_glue  = "{param}{stat}"
-  )
+  select(species, spawn_yr, popid, param,
+         Prop = median,
+         PropLowerLimit = lower95ci,
+         PropUpperLimit = upper95ci) %>%
+  mutate(param = str_replace(str_remove(param, "^p_"), "age_", "Age")) %>%
+  pivot_wider(names_from = param,
+              values_from = c(Prop, PropLowerLimit, PropUpperLimit),
+              names_glue = "{param}{.value}")
 
-# create full set of expected age columns
-expected_age_cols = c(
-  as.vector(outer(
-    paste0("Age", 2:10),
-    c("Prop", "PropLowerLimit", "PropUpperLimit"),
-    paste0
-  )),
-  paste0(
-    "Age11Plus",
-    c("Prop", "PropLowerLimit", "PropUpperLimit")
-  )
-)
-
-# add any missing age columns as NA_real_
-missing_age_cols = setdiff(expected_age_cols, names(age_p_for_cax))
-if (length(missing_age_cols) > 0) { age_p_for_cax[missing_age_cols] = NA_real_ }
+# use the DES specification to identify expected age fields
+expected_age_cols = grep("^Age[0-9]", nosa_des_spec$field, value = TRUE)
+missing_age_cols  = setdiff(expected_age_cols, names(age_p_for_cax))
+if (length(missing_age_cols) > 0) {
+  age_p_for_cax[missing_age_cols] = NA_real_
+}
 
 # fill missing age fields with 0 when any age info exists; round all age fields to 3 decimals; setAgePropAlpha = 0.05
 age_p_for_cax = age_p_for_cax %>%
@@ -148,63 +125,49 @@ srfs_base = pop_esc_df %>%
     CommonPopName = case_when(
       CommonPopName == "CRLMA-s/CRSFC-s" ~ "CRSFC-s",
       CommonPopName == "SCLAW/SCUMA"     ~ "SCUMA",
-      TRUE                              ~ CommonPopName
+      TRUE                               ~ CommonPopName
     )
   ) %>%
   # retain historical reporting conventions for these populations
   mutate(
     coverage_override = CommonPopName %in% c("SNASO", "CRSFC-s", "SCUMA"),
-    p_qrf             = if_else(coverage_override, 1, p_qrf),
-    median_exp        = if_else(coverage_override, median, median_exp),
-    lower95ci_exp     = if_else(coverage_override, lower95ci, lower95ci_exp),
-    upper95ci_exp     = if_else(coverage_override, upper95ci, upper95ci_exp)
+    p_qrf             = if_else(coverage_override, 1, p_qrf)
   ) %>%
   # exclude Tucannon and estimates representing multiple populations
   filter(!str_detect(CommonPopName, "/"),
          !str_detect(CommonPopName, "SNTUC"))
 
-stopifnot(!anyNA(srfs_base$p_qrf), all(between(srfs_base$p_qrf, 0, 1)))
+stopifnot(!anyNA(srfs_base$p_qrf),
+          all(between(srfs_base$p_qrf, 0, 1)),
+          !anyDuplicated(srfs_base[c("CommonName", "CommonPopName", "SpawningYear")]))
 
-srfs_prep_4_cax = srfs_base %>%
-  # attach population metadata from sr_pop_df
-  mutate(CommonName = recode(CommonName, "Chinook" = "Chinook Salmon")) %>%
-  # add lat/lon based on the first site in pop_sites
-  mutate(site_code = str_trim(str_extract(pop_sites, "^[^,]+"))) %>%
-  left_join(site_ll, by = "site_code", relationship = "many-to-one") %>%
-  select(-site_code) %>%
-  # set PopFit for median, lower95ci, and upper95ci based on proportion of habitat monitored; expanded ests will be added below
-  mutate(PopFit       = if_else(p_qrf >= threshold, "Same", "Portion"),
+# -----------------------------------------------
+# prepare unexpanded and habitat-expanded records
+
+# one IPTDS-based (unexpanded) record per population-year; add a separate expanded record
+# only when coverage is below the threshold and an expansion is available
+unexpanded = srfs_base %>%
+  mutate(CommonName   = recode(CommonName, "Chinook" = "Chinook Salmon"),
+         site_code    = str_trim(str_extract(pop_sites, "^[^,]+")),
+         PopFit       = if_else(p_qrf >= threshold, "Same", "Portion"),
+         MethodNumber = 2,
          MetaComments = "STADEM and DABOM") %>%
-  {
-    df = .
-    bind_rows(
-      df,
-      df %>%
-        filter(
-          p_qrf > 0,
-          p_qrf < threshold,
-          PopFit == "Portion",
-          !is.na(median_exp),
-          !is.na(lower95ci_exp),
-          !is.na(upper95ci_exp)
-        ) %>%
-        mutate(
-          median       = median_exp,
-          lower95ci    = lower95ci_exp,
-          upper95ci    = upper95ci_exp,
-          PopFit       = "Same",
-          MetaComments = "STADEM, DABOM, and QRF"
-        )
-    )
-  } %>%
-  # expanded ests no longer needed
+  left_join(site_ll, by = "site_code", relationship = "many-to-one") %>%
+  select(-site_code)
+
+# do not expand zero escapement estimates (after rounding to CAX precision).
+expanded = unexpanded %>%
+  filter(p_qrf > 0, p_qrf < threshold, round(median) != 0,
+         if_all(c(median_exp, lower95ci_exp, upper95ci_exp), ~ !is.na(.x))) %>%
+  mutate(median       = median_exp,
+         lower95ci    = lower95ci_exp,
+         upper95ci    = upper95ci_exp,
+         PopFit       = "Same",
+         MethodNumber = 3,
+         MetaComments = "STADEM, DABOM, and QRF")
+
+srfs_prep_4_cax = bind_rows(unexpanded, expanded) %>%
   select(-contains("_exp")) %>%
-  # assign MethodNumber
-  mutate(MethodNumber = case_when(
-    MetaComments == "STADEM and DABOM"       ~ 2,
-    MetaComments == "STADEM, DABOM, and QRF" ~ 3,
-    TRUE ~ NA_integer_
-  )) %>%
   # round estimates and rename, add alpha
   mutate(across(c(median, lower95ci, upper95ci), round)) %>%
   rename(NOSAIJ           = median,
@@ -229,7 +192,7 @@ srfs_prep_4_cax = srfs_base %>%
       TRUE                                     ~ "Habitat coverage estimated using the redd QRF dataset (See et al. 2021)."
     ),
     exp_note = paste0("Estimate reflects full population (100% available habitat) by expanding the 'Portion' estimate by ", round(1 / p_qrf, 2),
-      ". The 'Portion' estimate reflects PTAGIS site(s): ", pop_sites, " monitoring ", round(p_qrf * 100, 1), "% of available habitat."),
+                      ". The 'Portion' estimate reflects PTAGIS site(s): ", pop_sites, " monitoring ", round(p_qrf * 100, 1), "% of available habitat."),
     PopFitNotes = case_when(
       MetaComments == "STADEM and DABOM" & PopFit == "Same"       ~ paste0(site_note, " PopFit = 'Same' (>= ", threshold * 100, "%). ", qrf_note),
       MetaComments == "STADEM and DABOM" & PopFit == "Portion"    ~ paste0(site_note, " PopFit = 'Portion' (< ", threshold * 100, "%). ", qrf_note),
@@ -238,13 +201,20 @@ srfs_prep_4_cax = srfs_base %>%
     )
   ) %>%
   select(-site_note, -qrf_note, -exp_note) %>%
-  # as default, set BestValue to be "Yes" for "Same" estimates
-  mutate(BestValue = if_else(PopFit == "Same", "Yes", "No")) %>%
-  # add protocol fields
+  # prefer full-population estimates and retain the historical designation for zero estimates, except SRLSR where PIT-tag detection efficiency is uncertain
+  mutate(
+    BestValue = case_when(
+      CommonName == "Chinook Salmon" & CommonPopName == "SRLSR" ~ "No",
+      PopFit == "Same" | NOSAIJ == 0                            ~ "Yes",
+      TRUE                                                      ~ "No"
+    )
+  ) %>%
+  
+  # add method, location, and agency metdata
   mutate(
     ProtMethName = case_when(
       MetaComments == "STADEM and DABOM"       ~ "PIT tag Based Escapement Estimation Above Lower Granite Dam v1.0",
-      MetaComments == "STADEM, DABOM, and QRF" ~ "Ackerman et al. (In Prep)",
+      MetaComments == "STADEM, DABOM, and QRF" ~ "Ackerman et al. (In Review)",
       TRUE ~ NA_character_
     ),
     ProtMethURL = case_when(
@@ -252,14 +222,11 @@ srfs_prep_4_cax = srfs_base %>%
       MetaComments == "STADEM, DABOM, and QRF" ~ "https://github.com/NPTfisheries/SnakeRiverPopAbundPaper",
       TRUE ~ NA_character_
     ),
-    ProtMethDocumentation = paste0("See, K.E., R.N. Kinzer, and M.W. Ackerman. 2021. State-Space Model to Estimate Salmon Escapement Using Multiple Data Sources. North American Journal of Fisheries Management; ",
-                                   "Waterhouse, L., J. White, K. See, A. Murdoch, and B.X. Semmens. 2020. A Bayesian Nested Patch Occupancy Model to Estimate Steelhead Movement and Abundance. Ecological Applications; ",
-                                   "Kinzer, R., R. Orme, M. Campbell, J. Hargrove, and K. See. 2020. Report to NOAA Fisheries for 5-year ESA Status Review: Snake River Basin Steelhead and Chinook Salmon Population Abundance, Life History, and Diversity Metrics Calculated from In-Stream PIT-Tag Observations (SY2010-SY2019). In-stream PIT-tag Detection Systems Workgroup. 118 pp.; ",
-                                   "Ackerman et al. (In Prep).")
+    ProtMethDocumentation = paste0("Ackerman et al. (In Review); See et al. (2021); Waterhouse et al. (2020); Kinzer et al. (2020).")
   ) %>%
   # assign WaterBody based on pop_sites (unexpanded) or CommonPopName (expanded)
-  left_join(waterbody_sites_lu, by = "pop_sites", relationship = "many-to-one") %>%
-  left_join(waterbody_pop_lu, by = "CommonPopName", relationship = "many-to-one") %>%
+  left_join(waterbody_sites_lu, by = "pop_sites",     relationship = "many-to-one") %>%
+  left_join(waterbody_pop_lu,   by = "CommonPopName", relationship = "many-to-one") %>%
   mutate(
     WaterBody = case_when(
       MetaComments == "STADEM and DABOM"       ~ WaterBody_site,
@@ -288,14 +255,7 @@ srfs_prep_4_cax = srfs_base %>%
          DataEntry          = "Mike Ackerman",
          DataEntryNote      = "Information compiled using results stored in the SnakeRiverFishStatus and code in the NPT_CAX GitHub repositories.")
 
-srfs_prep_4_cax2 = srfs_prep_4_cax %>%
-  # in any case where the "Portion" estimate is 0, I don't want to report the expanded estimate.
-  group_by(CommonName, CommonPopName, SpawningYear) %>%
-  mutate(portion0 = any(PopFit == "Portion" & NOSAIJ == 0, na.rm = TRUE)) %>%
-  filter(!(portion0 & PopFit == "Same")) %>% # if group Portion estimate is 0, remove the Same record
-  mutate(BestValue = if_else(PopFit == "Portion" & NOSAIJ == 0, "Yes", BestValue)) %>% # and mark the Portion estimate as BestValue
-  select(-portion0) %>%
-  ungroup() %>%
+srfs_prep_4_cax = srfs_prep_4_cax %>%
   # add a comment for SF Clearwater populations using SC1 estimate
   mutate(
     Comments = if_else(
@@ -308,8 +268,11 @@ srfs_prep_4_cax2 = srfs_prep_4_cax %>%
     )
   )
 
-# match persistent TimeSeriesIDs to records after applying all reporting rules; PopFit can change over time, it is NOT part of the time-series key
-missing_ts = srfs_prep_4_cax2 %>%
+#---------------------------------
+# assign established TimeSeriesIDs
+
+# stop if a new population-method series requires an ID. PopFit is not part of the key
+missing_ts = srfs_prep_4_cax %>%
   distinct(across(all_of(ts_key))) %>%
   anti_join(ts_tbl, by = ts_key)
 
@@ -318,7 +281,7 @@ if (nrow(missing_ts) > 0) {
   stop("New time series require reviewed TimeSeriesID assignments.")
 }
 
-srfs_prep_4_cax2 = srfs_prep_4_cax2 %>%
+srfs_prep_4_cax = srfs_prep_4_cax %>%
   left_join(ts_tbl, 
             by = ts_key, 
             relationship = "many-to-one") %>%
@@ -328,12 +291,15 @@ srfs_prep_4_cax2 = srfs_prep_4_cax2 %>%
   mutate(CompilerRecordID = paste0(TimeSeriesID, "-", SpawningYear)) %>%
   arrange(CommonName, CommonPopName, SpawningYear, MethodNumber)
 
-# QC required metadata and numerical estimates before preparing an output
-record_key = c(ts_key, "SpawningYear")
-stopifnot(!anyDuplicated(srfs_prep_4_cax2[record_key]),
-          !anyDuplicated(srfs_prep_4_cax2$CompilerRecordID))
+#------------------------
+# review prepared records
 
-qc_required = srfs_prep_4_cax2 %>%
+# check uniqueness, required values, abundance intervals, age composition and DES format standards
+record_key = c(ts_key, "SpawningYear")
+stopifnot(!anyDuplicated(srfs_prep_4_cax[record_key]),
+          !anyDuplicated(srfs_prep_4_cax$CompilerRecordID))
+
+qc_required = srfs_prep_4_cax %>%
   filter(if_any(c(PopID, TimeSeriesID, Run, ESUDPS, RecoveryDomain,
                   MajorPopGroup, WaterBody, PopFit, EscapementLong,
                   EscapementLat, NOSAIJ, NOSAIJLowerLimit, NOSAIJUpperLimit),
@@ -346,22 +312,33 @@ qc_required = srfs_prep_4_cax2 %>%
 
 # report age-proportion departures from one
 age_p_cols = c(paste0("Age", 2:10, "Prop"), "Age11PlusProp")
-age_p_qc = srfs_prep_4_cax2 %>%
+age_p_qc = srfs_prep_4_cax %>%
   mutate(has_age_info = if_any(all_of(age_p_cols), ~ !is.na(.x)),
          age_p_sum = rowSums(across(all_of(age_p_cols)), na.rm = TRUE)) %>%
   filter(has_age_info, !between(age_p_sum, 0.99, 1.01)) %>%
   select(all_of(record_key), all_of(age_p_cols), age_p_sum)
 
-# re-order & add missing columns
-srfs_to_cax = apply_cax_des_col_order(srfs_prep_4_cax2, nosa_des_spec) %>%
+# record which DES fields we actually populate, before adding blank optional fields; script 02 compares these fields and retains any other CAX values on UPDATE
+managed_fields = intersect(nosa_des_spec$field, names(srfs_prep_4_cax))
+
+# re-order and add missing columns using the DES
+srfs_to_cax = apply_cax_des_col_order(srfs_prep_4_cax, nosa_des_spec) %>%
   select(all_of(nosa_des_spec$field), ContactAgy, HLI, DataEntryNote)
 
-# and QC against CAX Data Exchange Standards
+# and QC against CAX Data Exchange Standards (DES)
 qc_report = qc_against_des_spec(srfs_to_cax, nosa_des_spec)
 
 record_counts = srfs_to_cax %>%
   count(CommonName, MetaComments, PopFit, BestValue)
 
+# review population-years without exactly one reported BestValue; do not change the historical reporting rule automatically.
+best_value_qc = srfs_to_cax %>%
+  group_by(CommonName, CommonPopName, SpawningYear) %>%
+  summarise(n_best = sum(BestValue == "Yes", na.rm = TRUE),
+            .groups = "drop") %>%
+  filter(n_best != 1)
+
+print(best_value_qc, n = Inf)
 print(record_counts, n = Inf)
 print(qc_required,   n = Inf)
 print(qc_report,     n = Inf)
@@ -372,25 +349,23 @@ if (nrow(qc_required) > 0 || nrow(qc_report) > 0) {
   stop("Resolve required-field and DES QC issues before proceeding.")
 }
 
-# compile prepared NOSA records and supporting information
+#--------------------------------------
+# save one prepared batch for script 02
+
+# save source filenames and managed fields alongside the records; the required-field and DES checks must pass before saving
 prepared_nosa = list(
-  source_files  = basename(srfs_results_files),
-  prepared_dttm = Sys.time(),
-  records       = srfs_to_cax,
-  qc = list(
-    record_counts      = record_counts,
-    required_fields    = qc_required,
-    des_fields         = qc_report,
-    age_proportions    = age_p_qc
-  )
+  source_files   = basename(srfs_results_files),
+  prepared_dttm  = Sys.time(),
+  records        = srfs_to_cax,
+  managed_fields = managed_fields,
+  age_p_qc       = age_p_qc,
+  best_value_qc  = best_value_qc
 )
 
-# save prepared records for Script 02
-out_dir   = here("output", "SRFS_NOSA", "prepared")
-timestamp = format(Sys.time(), "%Y%m%d_%H%M")
-saveRDS(
-  prepared_nosa,
-  file.path(out_dir, paste0("prepared_nosa_", timestamp, ".rds"))
-)
+out_dir       = here("output", "SRFS_NOSA", "prepared")
+timestamp     = format(Sys.time(), "%Y%m%d_%H%M")
+prepared_file = file.path(out_dir, paste0("prepared_nosa_", timestamp, ".rds"))
+saveRDS(prepared_nosa, prepared_file)
+message("Prepared NOSA records saved: ", prepared_file)
 
 # END SCRIPT
